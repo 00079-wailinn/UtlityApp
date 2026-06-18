@@ -100,8 +100,8 @@ fun SettingsScreen(viewModel: TimerViewModel) {
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text("Settings", style = MaterialTheme.typography.headlineMedium)
-        Text("Set your study timer duration:")
-
+        Spacer(Modifier.height(8.dp))
+        Text("Study Timer Duration", style = MaterialTheme.typography.titleMedium)
         Text("${viewModel.timerDurationMinutes} minutes", style = MaterialTheme.typography.titleLarge)
 
         Slider(
@@ -111,8 +111,18 @@ fun SettingsScreen(viewModel: TimerViewModel) {
             steps = 10
         )
 
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text("5 min", style = MaterialTheme.typography.bodySmall)
+            Text("60 min", style = MaterialTheme.typography.bodySmall)
+        }
+
+        HorizontalDivider()
+
         Text(
-            "Changing this will reset the timer.",
+            "Changing the duration will reset the timer on the Utility screen.",
             style = MaterialTheme.typography.bodySmall
         )
     }
