@@ -70,8 +70,13 @@ fun UtilityScreen(viewModel: TimerViewModel) {
         verticalArrangement = Arrangement.Center
     ) {
         Text("Smart Study Timer", style = MaterialTheme.typography.headlineMedium)
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(4.dp))
         Text("Focus Session", style = MaterialTheme.typography.labelLarge)
+        Spacer(Modifier.height(4.dp))
+        Text(
+            "Duration: ${viewModel.timerDurationMinutes} min",
+            style = MaterialTheme.typography.bodySmall
+        )
         Spacer(Modifier.height(24.dp))
 
         Text(viewModel.formattedTime(), style = MaterialTheme.typography.displayLarge)
