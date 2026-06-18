@@ -1,0 +1,127 @@
+package au.edu.jcu.cp3406_cp5307_utilityappstartertemplate
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import au.edu.jcu.cp3406_cp5307_utilityappstartertemplate.ui.theme.CP3406_CP5603UtilityAppStarterTemplateTheme
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            CP3406_CP5603UtilityAppStarterTemplateTheme {
+                UtilityApp()
+            }
+        }
+    }
+}
+
+@Composable
+fun UtilityApp(viewModel: TimerViewModel = viewModel()) {
+    var selectedTab by remember { mutableStateOf("Utility") }
+
+    Scaffold(
+        bottomBar = {
+            NavigationBar {
+                NavigationBarItem(
+                    icon = { Icon(Icons.Default.Home, contentDescription = "Utility") },
+                    label = { Text("Utility") },
+                    selected = selectedTab == "Utility",
+                    onClick = { selectedTab = "Utility" }
+                )
+                NavigationBarItem(
+                    icon = { Icon(Icons.Default.Settings, contentDescription = "Settings") },
+                    label = { Text("Settings") },
+                    selected = selectedTab == "Settings",
+                    onClick = { selectedTab = "Settings" }
+                )
+            }
+        }
+    ) { innerPadding ->
+        Box(modifier = Modifier.padding(innerPadding)) {
+            when (selectedTab) {
+                "Utility" -> UtilityScreen(viewModel)
+                "Settings" -> SettingsScreen(viewModel)
+            }
+        }
+    }
+}
+
+@Composable
+fun UtilityScreen(viewModel: TimerViewModel) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text("Smart Study Timer", style = MaterialTheme.typography.headlineMedium)
+        Spacer(Modifier.height(8.dp))
+        Text("Focus Session", style = MaterialTheme.typography.labelLarge)
+        Spacer(Modifier.height(24.dp))
+
+        Text(viewModel.formattedTime(), style = MaterialTheme.typography.displayLarge)
+        Spacer(Modifier.height(24.dp))
+
+        Row {
+            Button(onClick = {
+                if (viewModel.isRunning) viewModel.pauseTimer() else viewModel.startTimer()
+            }) {
+                Text(if (viewModel.isRunning) "Pause" else "Start")
+            }
+            Spacer(Modifier.width(8.dp))
+            Button(onClick = { viewModel.resetTimer() }) {
+                Text("Reset")
+            }
+        }
+    }
+}
+
+@Composable
+fun SettingsScreen(viewModel: TimerViewModel) {
+    Column(
+        Modifier
+            .fillMaxSize()
+            .padding(24.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Text("Settings", style = MaterialTheme.typography.headlineMedium)
+        Text("Set your study timer duration:")
+
+        Text("${viewModel.timerDurationMinutes} minutes", style = MaterialTheme.typography.titleLarge)
+
+        Slider(
+            value = viewModel.timerDurationMinutes.toFloat(),
+            onValueChange = { viewModel.setTimerDuration(it.toInt()) },
+            valueRange = 5f..60f,
+            steps = 10
+        )
+
+        Text(
+            "Changing this will reset the timer.",
+            style = MaterialTheme.typography.bodySmall
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun UtilityAppPreview() {
+    CP3406_CP5603UtilityAppStarterTemplateTheme {
+        UtilityApp()
+    }
+}
