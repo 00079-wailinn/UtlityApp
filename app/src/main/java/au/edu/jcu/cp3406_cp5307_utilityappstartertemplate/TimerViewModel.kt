@@ -11,7 +11,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.Locale
 
-class TimerViewModel : ViewModel() {
+class TimerViewModel(
+    private val repository: QuoteRepository = QuoteRepository()
+) : ViewModel() {
 
     var timerDurationMinutes by mutableIntStateOf(25)
         private set
@@ -23,6 +25,15 @@ class TimerViewModel : ViewModel() {
         private set
 
     private var timerJob: Job? = null
+
+    var quoteText by mutableStateOf("Tap refresh for a motivational quote")
+        private set
+
+    var quoteAuthor by mutableStateOf("")
+        private set
+
+    var isLoadingQuote by mutableStateOf(false)
+        private set
 
     fun startTimer() {
         if (isRunning) return
@@ -49,6 +60,22 @@ class TimerViewModel : ViewModel() {
     fun setTimerDuration(minutes: Int) {
         timerDurationMinutes = minutes
         resetTimer()
+    }
+
+    fun fetchQuote() {
+        viewModelScope.launch {
+            isLoadingQuote = true
+            try {
+                val quote = repository.getRandomQuote()
+                quoteText = quote.content
+                quoteAuthor = "— ${quote.author}"
+            } catch (e: Exception) {
+                quoteText = "Couldn't load quote. Check your connection."
+                quoteAuthor = ""
+            } finally {
+                isLoadingQuote = false
+            }
+        }
     }
 
     fun formattedTime(): String {

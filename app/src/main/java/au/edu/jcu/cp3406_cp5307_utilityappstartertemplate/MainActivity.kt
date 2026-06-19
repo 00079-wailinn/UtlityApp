@@ -93,6 +93,32 @@ fun UtilityScreen(viewModel: TimerViewModel) {
                 Text("Reset")
             }
         }
+
+        Spacer(Modifier.height(32.dp))
+        HorizontalDivider()
+        Spacer(Modifier.height(16.dp))
+
+        Text("Motivation Boost", style = MaterialTheme.typography.titleMedium)
+        Spacer(Modifier.height(8.dp))
+
+        if (viewModel.isLoadingQuote) {
+            CircularProgressIndicator()
+        } else {
+            Text(
+                text = "\"${viewModel.quoteText}\"",
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                style = MaterialTheme.typography.bodyLarge
+            )
+            if (viewModel.quoteAuthor.isNotEmpty()) {
+                Spacer(Modifier.height(4.dp))
+                Text(viewModel.quoteAuthor, style = MaterialTheme.typography.bodySmall)
+            }
+        }
+
+        Spacer(Modifier.height(12.dp))
+        Button(onClick = { viewModel.fetchQuote() }) {
+            Text("Get Quote")
+        }
     }
 }
 
