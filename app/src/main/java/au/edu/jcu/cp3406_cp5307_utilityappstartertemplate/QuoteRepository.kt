@@ -5,24 +5,24 @@ import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.GET
 
 data class Quote(
-    val content: String,
-    val author: String
+    val q: String,
+    val a: String
 )
 
 interface QuoteApiService {
-    @GET("random")
-    suspend fun getRandomQuote(): Quote
+    @GET("today")
+    suspend fun getRandomQuote(): List<Quote>
 }
 
 class QuoteRepository {
     private val retrofit = Retrofit.Builder()
-        .baseUrl("https://api.quotable.io/")
+        .baseUrl("https://zenquotes.io/api/")
         .addConverterFactory(GsonConverterFactory.create())
         .build()
 
     private val api = retrofit.create(QuoteApiService::class.java)
 
     suspend fun getRandomQuote(): Quote {
-        return api.getRandomQuote()
+        return api.getRandomQuote().first()
     }
 }

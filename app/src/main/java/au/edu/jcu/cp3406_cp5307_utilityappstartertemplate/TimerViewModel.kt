@@ -67,8 +67,8 @@ class TimerViewModel(
             isLoadingQuote = true
             try {
                 val quote = repository.getRandomQuote()
-                quoteText = quote.content
-                quoteAuthor = "— ${quote.author}"
+                quoteText = quote.q
+                quoteAuthor = "— ${quote.a}"
             } catch (e: Exception) {
                 quoteText = "Couldn't load quote. Check your connection."
                 quoteAuthor = ""

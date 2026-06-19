@@ -69,7 +69,11 @@ fun UtilityScreen(viewModel: TimerViewModel) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text("Smart Study Timer", style = MaterialTheme.typography.headlineMedium)
+        Text(
+            "Smart Study Timer",
+            style = MaterialTheme.typography.headlineMedium,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+        )
         Spacer(Modifier.height(4.dp))
         Text("Focus Session", style = MaterialTheme.typography.labelLarge)
         Spacer(Modifier.height(4.dp))
@@ -77,10 +81,10 @@ fun UtilityScreen(viewModel: TimerViewModel) {
             "Duration: ${viewModel.timerDurationMinutes} min",
             style = MaterialTheme.typography.bodySmall
         )
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(28.dp))
 
         Text(viewModel.formattedTime(), style = MaterialTheme.typography.displayLarge)
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(28.dp))
 
         Row {
             Button(onClick = {
@@ -88,18 +92,18 @@ fun UtilityScreen(viewModel: TimerViewModel) {
             }) {
                 Text(if (viewModel.isRunning) "Pause" else "Start")
             }
-            Spacer(Modifier.width(8.dp))
-            Button(onClick = { viewModel.resetTimer() }) {
+            Spacer(Modifier.width(12.dp))
+            OutlinedButton(onClick = { viewModel.resetTimer() }) {
                 Text("Reset")
             }
         }
 
-        Spacer(Modifier.height(32.dp))
+        Spacer(Modifier.height(36.dp))
         HorizontalDivider()
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(20.dp))
 
         Text("Motivation Boost", style = MaterialTheme.typography.titleMedium)
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(12.dp))
 
         if (viewModel.isLoadingQuote) {
             CircularProgressIndicator()
@@ -115,7 +119,7 @@ fun UtilityScreen(viewModel: TimerViewModel) {
             }
         }
 
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(16.dp))
         Button(onClick = { viewModel.fetchQuote() }) {
             Text("Get Quote")
         }
@@ -131,7 +135,7 @@ fun SettingsScreen(viewModel: TimerViewModel) {
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text("Settings", style = MaterialTheme.typography.headlineMedium)
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(4.dp))
         Text("Study Timer Duration", style = MaterialTheme.typography.titleMedium)
         Text("${viewModel.timerDurationMinutes} minutes", style = MaterialTheme.typography.titleLarge)
 
