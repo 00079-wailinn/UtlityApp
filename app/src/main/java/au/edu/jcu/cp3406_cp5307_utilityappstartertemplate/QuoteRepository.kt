@@ -1,4 +1,6 @@
 package au.edu.jcu.cp3406_cp5307_utilityappstartertemplate
+// Repository responsible for fetching motivational quotes
+// from the ZenQuotes API using Retrofit.
 
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory

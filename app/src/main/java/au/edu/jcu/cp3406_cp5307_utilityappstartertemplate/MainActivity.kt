@@ -1,4 +1,6 @@
 package au.edu.jcu.cp3406_cp5307_utilityappstartertemplate
+// ViewModel managing the study timer state (start/pause/reset/duration)
+// and motivational quote state fetched via QuoteRepository.
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
